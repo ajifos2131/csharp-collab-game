@@ -5,7 +5,7 @@ const int MAKS_ENERGIA = 10;
 string[] pokoje = { "Recepcja", "Magazyn", "Serwerownia", "Wyjście" };
 int pokoj = 1;
 int energia = MAKS_ENERGIA;
-bool[] odkrycia = new bool[4];
+DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
 bool karta = false;
 bool bezpiecznik = false;
 bool zasilanie = false;
@@ -13,32 +13,39 @@ bool koniec = false;
 bool wygrana = false;
 int liczbaRuchow;
 // SEKCJA 0: GOTOWY SILNIK NAUCZYCIELA. Nie zmieniaj w zadaniu podstawowym.
-int PoliczOdwiedzone(bool[] dane)
-{
-    int licznik =0;
-    foreach(bool pokoj in dane){
-        if(pokoj)
-            licznik++;
-    }
-    return licznik;
-}
 void PokazOdkrycia()
 {
-    
-    for (int i = 0; i < odkrycia.Length; i++)
+    for (int i = 1; i <= 4; i++)
     {
-        if (odkrycia[i])
+        if (dziennikWyprawy.CzyOdwiedzono(i) == true)
         {
-            Console.WriteLine("Odkryty pokój: "+pokoje[i]);
+            Console.WriteLine("Odkryty pokój: " + pokoje[i - 1]);
         }
     }
-    
-    Console.WriteLine("Odkryto: "+PoliczOdwiedzone(odkrycia)+"/4 Pokoi");
+
+    Console.WriteLine("Odkryto: " +
+        dziennikWyprawy.LiczbaOdwiedzonych + "/4 Pokoi");
+}
+void PokazDziennik()
+{
+    if (dziennikWyprawy.LiczbaWpisow == 0)
+    {
+        Console.WriteLine("Dziennik jest pusty.");
+        return;
+    }
+
+    Console.WriteLine("----- DZIENNIK -----");
+
+    for (int i = 0; i < dziennikWyprawy.LiczbaWpisow; i++)
+    {
+        Console.WriteLine(
+            (i + 1) + ". " + dziennikWyprawy.PobierzWpis(i)
+        );
+    }
 }
 Start();
 while (true)
 {
-    odkrycia[0] = true;
     Console.Write("> ");
     string? wejscie = Console.ReadLine();
     if (wejscie == null)
@@ -74,16 +81,14 @@ while (true)
         case "napraw": Akcja("napraw"); break;
         case "wyjdz": Akcja("wyjdz"); break;
         case "odkrycia":PokazOdkrycia();break;
+        case "dziennik": PokazDziennik(); break;
         default: Console.WriteLine("Nieznane polecenie. Wpisz pomoc."); break;
     }
 }
 
 void Start()
 {
-    for(int i=0; i<4; i++){
-        odkrycia[i] = false;
-    }
-    odkrycia[0] = true;
+    dziennikWyprawy.Reset();
     liczbaRuchow = 0;
     pokoj = 1;
     energia = MAKS_ENERGIA;
@@ -195,6 +200,7 @@ void Pomoc()
     Console.WriteLine("napraw - koszt: 1");
     Console.WriteLine("koniec - Kończy program: koszt: 1");
     Console.WriteLine("odkrycia - Pokazuje odkryte pokoje");
+    Console.WriteLine("dziennik - pokazuje ostatnie czynności: koszt 0");
 }
 
 void Mapa()
@@ -203,11 +209,13 @@ void Mapa()
     Console.WriteLine("Mapa:");
 
     for(int numer=1; numer<=4; numer++){
-        string czyOdrkyty = odkrycia[numer-1] ? " (odkryty) " : " (nieodkryty) ";
+        string czyOdkryty = dziennikWyprawy.CzyOdwiedzono(numer) == true
+            ? " (odkryty) "
+            : " (nieodkryty) ";
         if(pokoj == numer){
-            Console.WriteLine("Pokój " + numer + ": " + NazwaPokoju(numer) + czyOdrkyty + " <-- jesteś tutaj");
+            Console.WriteLine("Pokój " + numer + ": " + NazwaPokoju(numer) + czyOdkryty + " <-- jesteś tutaj");
         }else{
-            Console.WriteLine("Pokój " + numer + ": " + NazwaPokoju(numer) + czyOdrkyty);
+            Console.WriteLine("Pokój " + numer + ": " + NazwaPokoju(numer) + czyOdkryty);
         }
     }
 }
@@ -282,9 +290,19 @@ void Idz(string kierunek)
 
     // TODO B4: zatwierdz pokoj, wywolaj Rozejrzyj i raz ZakonczTure.
         pokoj = nastepnyPokoj;
+
+        dziennikWyprawy.Odwiedz(pokoj);
+
+        dziennikWyprawy.DodajWpis(
+            "Przemieszczono się do pokoju: " + NazwaPokoju(pokoj)
+        );
+
         ZakonczTure();
-        Rozejrzyj();
-        odkrycia[pokoj-1] = true;
+
+        if (!koniec)
+        {
+            Rozejrzyj();
+        }
     }
     Console.WriteLine("Wykonany ruch w " + kierunek);
 }
@@ -311,6 +329,8 @@ void Akcja(string co){
 
         karta = true;
         Console.WriteLine("Zabierasz karte.");
+
+        dziennikWyprawy.DodajWpis("Zabrano kartę.");
     }
 
     else if (co == "bezpiecznik")
@@ -333,6 +353,8 @@ void Akcja(string co){
 
         bezpiecznik = true;
         Console.WriteLine("Zabierasz bezpiecznik.");
+
+        dziennikWyprawy.DodajWpis("Zabrano bezpiecznik.");
     }
 
     else if (co == "napraw")
@@ -356,6 +378,8 @@ void Akcja(string co){
         bezpiecznik = false;
         zasilanie = true;
         Console.WriteLine("Montujesz bezpiecznik. Zasilanie zostalo przywrocone.");
+
+        dziennikWyprawy.DodajWpis("Naprawiono zasilanie.");
     }
 
     else if (co == "wyjdz")
@@ -379,6 +403,8 @@ void Akcja(string co){
         wygrana = true;
         koniec = true;
         Console.WriteLine("Udało się wyjść!");
+
+        dziennikWyprawy.DodajWpis("Udało się opuścić budynek.");
     }
     else
     {
