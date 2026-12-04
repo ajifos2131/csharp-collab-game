@@ -41,13 +41,13 @@ Każdą próbę zaczynamy od start. Po sekwencji wpisujemy status. Komendy z tab
 | T3.3 | start, karta, prawo, bezpiecznik, prawo, dziennik | Trzy wpisy: ruch do 2, zabranie bezpiecznika, ruch do 3. Najstarszy wpis o karcie zniknął; energia 6. | Poprawne działanie
 | T3.4 | Po T3.3: start, dziennik, odkrycia | Pusto i tylko pokój 1; brak starych wpisów po ponownym dodawaniu. | Poprawne działanie
 | T3.5 | start; powtórz parę (prawo, lewo) dokładnie 5 razy; następnie karta, prawo, dziennik, status | Energia 0, przegrana; ostatnie trzy wpisy odpowiadają lewo/prawo/lewo; odmowy po końcu nie zmieniają dziennika. | Poprawne działanie
-| T3.6 | start, karta, prawo, bezpiecznik, prawo, napraw, prawo, wyjdz, dziennik | Wygrana, energia 3; trzy ostatnie wpisy: naprawa, ruch do 4, udane wyjście. |
-| T3.7 | Osobny projekt prób: dwa nowe obiekty a i b; a.Odwiedz(2), a.DodajWpis("A") | a: 2 odkrycia, 1 wpis; b: 1 odkrycie, 0 wpisów. |
-| T3.8 | Osobny obiekt: DodajWpis(null), DodajWpis(""), DodajWpis("   "), potem DodajWpis("  A  ") | Pierwsze trzy wywołania nic nie zapisują; jeden wpis dokładnie A po ostatnim. |
-| T3.9 | Osobny obiekt: Odwiedz(0), Odwiedz(5), CzyOdwiedzono(0), PobierzWpis(-1), PobierzWpis(0) | Odkrycia nadal 1; odczyt false, oba odczyty wpisu puste; bez awarii. |
-| T3.10 | Osobny obiekt: wpisy A, B, C, D, E; odczyt; Reset; wpis X; odczyt | Najpierw C, D, E; potem tylko X, liczba 1; bez starych tekstów. |
-| T3.11 | start, komenda DZIENNIK ze skrajnymi spacjami, dziennik | Dwa identyczne puste odczyty, energia 10. |
-| T3.12 | Całe T2.1–T2.10 oraz stare TESTY.md | Te same wyniki odkryć i reguł gry po zmianie struktury. W T2.9 zachowaj próby nazw dla 0 i 5. Próbę pustej tablicy zastąp odczytem LiczbaOdwiedzonych nowego obiektu i po Reset: oba wyniki 1; po dwukrotnym Odwiedz(2) wynik 2. |
+| T3.6 | start, karta, prawo, bezpiecznik, prawo, napraw, prawo, wyjdz, dziennik | Wygrana, energia 3; trzy ostatnie wpisy: naprawa, ruch do 4, udane wyjście. | Poprawne działanie
+| T3.7 | Osobny projekt prób: dwa nowe obiekty a i b; a.Odwiedz(2), a.DodajWpis("A") | a: 2 odkrycia, 1 wpis; b: 1 odkrycie, 0 wpisów. | Poprawne działanie
+| T3.8 | Osobny obiekt: DodajWpis(null), DodajWpis(""), DodajWpis("   "), potem DodajWpis("  A  ") | Pierwsze trzy wywołania nic nie zapisują; jeden wpis dokładnie A po ostatnim. | Poprawne działanie
+| T3.9 | Osobny obiekt: Odwiedz(0), Odwiedz(5), CzyOdwiedzono(0), PobierzWpis(-1), PobierzWpis(0) | Odkrycia nadal 1; odczyt false, oba odczyty wpisu puste; bez awarii. | Poprawne działanie
+| T3.10 | Osobny obiekt: wpisy A, B, C, D, E; odczyt; Reset; wpis X; odczyt | Najpierw C, D, E; potem tylko X, liczba 1; bez starych tekstów. | Poprawne działanie
+| T3.11 | start, komenda DZIENNIK ze skrajnymi spacjami, dziennik | Dwa identyczne puste odczyty, energia 10. | Poprawne działanie
+| T3.12 | Całe T2.1–T2.10 oraz stare TESTY.md | Te same wyniki odkryć i reguł gry po zmianie struktury. W T2.9 zachowaj próby nazw dla 0 i 5. Próbę pustej tablicy zastąp odczytem LiczbaOdwiedzonych nowego obiektu i po Reset: oba wyniki 1; po dwukrotnym Odwiedz(2) wynik 2. | Poprawne działanie
 
 - Dodatkowo wykonajcie całe dotychczasowe TESTY.md. Nie zastępujcie tych prób tylko nowymi przypadkami.
 

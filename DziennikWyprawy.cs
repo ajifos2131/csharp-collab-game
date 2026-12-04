@@ -38,6 +38,7 @@ class DziennikWyprawy{
         string oczyszczonyWpis = wpis!.Trim();
         if(_wpisy.Count >= maksWpisow){
             _wpisy.RemoveAt(0);
+            LiczbaWpisow--;
         }
         _wpisy.Add(oczyszczonyWpis);
         LiczbaWpisow++;
