@@ -8,6 +8,9 @@ C - Rafał
 Nazwy trzymamy się z nazewnictwem w C4
 
 ## Rola A
+### gałęź
+ `feature/A`
+
 1) Zrobienie clasy w `gra.cs`
 2) zrobienie `Start()`
 3) zrobienie `czyMoznaIsc()` (odczyt) - sprawdza kierunek, koniec i granicę 1–4.
@@ -20,6 +23,9 @@ Nazwy trzymamy się z nazewnictwem w C4
 
 
 ## Rola B
+### gałęź
+ `feature/B`
+
 1) Wynik operacji, akcje i pytanie o akcje	`WynikOperacji.cs; Akcja, CzyMoznaWykonac w Gra.cs`
 2) klasa WynikOperacji.cs: `WynikOperacji jest prostą publiczną klasą. Ma właściwości bool UdaloSie { get; } i string Komunikat { get; }. Konstruktor WynikOperacji(bool udaloSie, string komunikat) ustawia te dwie wartości.`
 3) metoda Akcja(string? co) w klasie gra: 
@@ -39,5 +45,8 @@ Nazwy trzymamy się z nazewnictwem w C4
 
 __Sprawdz:__ druga karta, naprawa bez bezpiecznika, wyjście bez karty i ponowne zbieranie bezpiecznika po naprawie.
 ## Rola C
+
+### gałęź
+ `feature/C`
 1) Odczyty dziennika i nazw
 2) konsola; polecenie mozliwe	`Odczyty w Gra.cs; Program.cs`
