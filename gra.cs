@@ -1,33 +1,41 @@
 using System;
 
 class Gra{
-    
+    public int EnergiaPoczatkowa { get; };
+    public int energia { get; private set; };
+    public bool Karta { get; private set; };
+    public bool Bezpiecznik { get; private set; };
+    public bool Zasilanie { get; private set; };
+    public bool Koniec { get; private set; };
+    public bool Wygrana { get; private set; };
+    public int liczbaRuchow;
+    public int pokoj { get; private set; };
+    public int Energia { get; private set; };
+
 
     Gra(){
-        int pokoj = 1;
-        int energia = 10;
+        pokoj = 1;
+        energia = 10;
         DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
-        bool karta = false;
-        bool bezpiecznik = false;
-        bool zasilanie = false;
-        bool koniec = false;
-        bool wygrana = false;
-        int liczbaRuchow;
+        karta = false;
+        bezpiecznik = false;
+        zasilanie = false;
+        koniec = false;
+        wygrana = false;
     }
 
     //  ______ Konstruktor ______
 
-    Gra(int MAKS_ENERGIA){
-        if(MAKS_ENERGIA < 1){MAKS_ENERGIA=10}
-        int pokoj = 1;
-        int energia = MAKS_ENERGIA;
+    Gra(int EnergiaPoczatkowa){
+        if(EnergiaPoczatkowa < 1){EnergiaPoczatkowa=10}
+        pokoj = 1;
+        energia = EnergiaPoczatkowa;
         DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
-        bool karta = false;
-        bool bezpiecznik = false;
-        bool zasilanie = false;
-        bool koniec = false;
-        bool wygrana = false;
-        int liczbaRuchow;
+        karta = false;
+        bezpiecznik = false;
+        zasilanie = false;
+        koniec = false;
+        wygrana = false;
     }
     //  ______ Start ______
     void Start()
@@ -137,15 +145,17 @@ class Gra{
         }
         Console.WriteLine("Wykonany ruch w " + kierunek);
     }
-    public void CzyMoznaIsc(string kierunek)
+    public bool CzyMoznaIsc(string? kierunek)
     {
         if(kierunek == 'lewo')
         {
-
+            if(Pokoj == 1){return false}
+            else {return true}
         }
         else if(kierunek == 'prawo')
         {
-
+            if(Pokoj == 4){return false}
+            else{return true}
         }
     }
 

@@ -25,7 +25,7 @@ Nazwy trzymamy się z nazewnictwem w C4
  - [x] Stan
  - [x] konstruktor
  - [x] Idz
- - [ ] CzyMoznaIsc
+ - [x] CzyMoznaIsc
  - [x] ZakonczTure
 
 
