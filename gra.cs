@@ -1,16 +1,16 @@
 using System;
 
 class Gra{
-    public int EnergiaPoczatkowa { get; };
-    public int energia { get; private set; };
-    public bool Karta { get; private set; };
-    public bool Bezpiecznik { get; private set; };
-    public bool Zasilanie { get; private set; };
-    public bool Koniec { get; private set; };
-    public bool Wygrana { get; private set; };
+    public int EnergiaPoczatkowa { get; }
+    public int energia { get; private set; }
+    public bool Karta { get; private set; }
+    public bool Bezpiecznik { get; private set; }
+    public bool Zasilanie { get; private set; }
+    public bool Koniec { get; private set; }
+    public bool Wygrana { get; private set; }
     public int liczbaRuchow;
-    public int pokoj { get; private set; };
-    public int Energia { get; private set; };
+    public int pokoj { get; private set; }
+
 
 
     //  ______ Konstruktory ______
@@ -22,7 +22,7 @@ class Gra{
 
 
     Gra(int EnergiaPoczatkowa){
-        if(EnergiaPoczatkowa < 1){EnergiaPoczatkowa=10}
+        if(EnergiaPoczatkowa < 1){EnergiaPoczatkowa=10;}
         DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
         Start();
     }
@@ -40,7 +40,7 @@ class Gra{
         wygrana = false;
         Console.WriteLine("UCIECZKA Z SERWEROWNI: PIATEK, 16:59.");
         Console.WriteLine("Administrator napisal: u mnie dziala. Drzwi twierdza inaczej.");
-        Console.WriteLine("Masz " + MAKS_ENERGIA + " energii. Wpisz pomoc. Koniec zamyka program.");
+        Console.WriteLine("Masz " + EnergiaPoczatkowa + " energii. Wpisz pomoc. Koniec zamyka program.");
         Rozejrzyj();
     }
 
@@ -69,7 +69,7 @@ class Gra{
 
         if (koniec)
         {
-            Console.WriteLine("Zuzyta energia: " + (MAKS_ENERGIA - energia));
+            Console.WriteLine("Zuzyta energia: " + (EnergiaPoczatkowa - energia));
         }
     }
 
@@ -90,24 +90,22 @@ class Gra{
 
     //  ______ Idz ______
 
-    public void Idz(string kierunek)
+    public WynikOperacji Idz(string? kierunek)
     {
         int nastepnyPokoj = pokoj;
         if(koniec == true){
-            return;
+            return new WynikOperacji(false, "Zakonczono gre");
         }else{
             if (kierunek == "prawo"){
                 if(pokoj == 4){
-                    Console.WriteLine("Nieznany pokoj. Zostajesz na Wyjściu.");
-                    return;
+                    return new WynikOperacji(false, "Nieznany pokoj. Zostajesz na Wyjściu");
                 }else{
                     nastepnyPokoj += 1;
                     liczbaRuchow +=1;
                 }
             }else if(kierunek == "lewo"){
                 if(pokoj == 1){
-                    Console.WriteLine("Nieznany pokoj. Zostajesz na Recepcji.");
-                    return;
+                    return new WynikOperacji(false, "Nieznany pokoj. Zostajesz na Recepcji");
                 }else{
                     nastepnyPokoj -= 1;
                     liczbaRuchow +=1;
@@ -119,29 +117,32 @@ class Gra{
             dziennikWyprawy.DodajWpis(
                 "Przemieszczono się do pokoju: " + NazwaPokoju(pokoj)
             );
-
+            
             ZakonczTure();
             if (!koniec)
             {
                 Rozejrzyj();
             }
+
         }
+        return new WynikOperacji(true, "Idało się pójść");
         Console.WriteLine("Wykonany ruch w " + kierunek);
     }
     public bool CzyMoznaIsc(string? kierunek)
     {
         if(koniec){return false;}
+        if(kierunek == "lewo")
+        {
+            if(pokoj == 1){return false;}
+            else {return true;}
+        }
+        else if(kierunek == "prawo")
+        {
+            if(pokoj == 4){return false;}
+            else{return true;}
+        }
 
-        if(kierunek == 'lewo')
-        {
-            if(Pokoj == 1){return false}
-            else {return true}
-        }
-        else if(kierunek == 'prawo')
-        {
-            if(Pokoj == 4){return false}
-            else{return true}
-        }
+        return false;
     }
 
 }
