@@ -22,6 +22,13 @@ Nazwy trzymamy się z nazewnictwem w C4
 
 `Stan, konstruktor, Start, koszt, ruch i pytanie o ruch	Pola, reset, Idz, CzyMoznaIsc, ZakonczTure w Gra.cs`
 
+ - [x] Stan
+ - [x] konstruktor
+ - [x] Idz
+ - [ ] CzyMoznaIsc
+ - [x] ZakonczTure
+
+
 ## Rola B
 
 ### gałęź
