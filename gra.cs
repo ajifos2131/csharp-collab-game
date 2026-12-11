@@ -13,29 +13,18 @@ class Gra{
     public int Energia { get; private set; };
 
 
+    //  ______ Konstruktory ______
     Gra(){
-        pokoj = 1;
-        energia = 10;
+        EnergiaPoczatkowa = 10;
         DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
-        karta = false;
-        bezpiecznik = false;
-        zasilanie = false;
-        koniec = false;
-        wygrana = false;
+        Start();
     }
 
-    //  ______ Konstruktor ______
 
     Gra(int EnergiaPoczatkowa){
         if(EnergiaPoczatkowa < 1){EnergiaPoczatkowa=10}
-        pokoj = 1;
-        energia = EnergiaPoczatkowa;
         DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
-        karta = false;
-        bezpiecznik = false;
-        zasilanie = false;
-        koniec = false;
-        wygrana = false;
+        Start();
     }
     //  ______ Start ______
     void Start()
@@ -43,7 +32,7 @@ class Gra{
         dziennikWyprawy.Reset();
         liczbaRuchow = 0;
         pokoj = 1;
-        energia = MAKS_ENERGIA;
+        energia = EnergiaPoczatkowa;
         karta = false;
         bezpiecznik = false;
         zasilanie = false;
@@ -56,7 +45,7 @@ class Gra{
     }
 
     //  ______ Status ______
-    void Status()
+    public void Status()
     {
         Console.WriteLine("Pokoj: " + NazwaPokoju(pokoj));
         Console.WriteLine("Energia: " + PasekEnergii());
@@ -89,16 +78,13 @@ class Gra{
     public void ZakonczTure()
     {
         energia = energia - 1;
-        Console.WriteLine("Pozostala energia: " + energia);
         if (wygrana)
         {
             koniec = true;
-            Console.WriteLine("WYGRANA! Drzwi otwarte. Weekend uratowany.");
         }
         else if (energia <= 0)
         {
             koniec = true;
-            Console.WriteLine("PRZEGRANA. Energia sie skonczyla. Wpisz start albo koniec.");
         }
     }
 
@@ -107,12 +93,9 @@ class Gra{
     public void Idz(string kierunek)
     {
         int nastepnyPokoj = pokoj;
-        // TODO B1: odrzuc ruch po zakonczeniu gry (return).
         if(koniec == true){
             return;
         }else{
-        // TODO B2: policz nastepnyPokoj, nie zmieniaj jeszcze wspolnego pokoj.
-        // TODO B3: odrzuc nieznany kierunek i ruch poza pokoje 1..4.
             if (kierunek == "prawo"){
                 if(pokoj == 4){
                     Console.WriteLine("Nieznany pokoj. Zostajesz na Wyjściu.");
@@ -147,6 +130,8 @@ class Gra{
     }
     public bool CzyMoznaIsc(string? kierunek)
     {
+        if(koniec){return false;}
+
         if(kierunek == 'lewo')
         {
             if(Pokoj == 1){return false}
