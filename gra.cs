@@ -14,6 +14,7 @@ class Gra{
 
 
     //  ______ Konstruktory ______
+    
     Gra(){
         EnergiaPoczatkowa = 10;
         DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
@@ -27,6 +28,7 @@ class Gra{
         Start();
     }
     //  ______ Start ______
+
     void Start()
     {
         dziennikWyprawy.Reset();
@@ -45,6 +47,7 @@ class Gra{
     }
 
     //  ______ Status ______
+
     public void Status()
     {
         Console.WriteLine("Pokoj: " + NazwaPokoju(pokoj));
@@ -128,6 +131,9 @@ class Gra{
         }
         Console.WriteLine("Wykonany ruch w " + kierunek);
     }
+
+    // ___________ CzyMoznaIsc() ____________
+
     public bool CzyMoznaIsc(string? kierunek)
     {
         if(koniec){return false;}
@@ -144,6 +150,7 @@ class Gra{
         }
     }
 
+    // ___________ CzyMoznaWykonac() ____________
 
     public bool czyMoznaWykonac(string? akcja){
         if(akcja == "karta"){
@@ -179,6 +186,8 @@ class Gra{
         }
         return false;
     }
+
+    // ___________ Akcja() ____________
 
     public WynikOperacji Akcja(string? akcja){
         if(string.IsNullOrWhiteSpace(akcja)){
