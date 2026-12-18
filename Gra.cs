@@ -1,28 +1,29 @@
 using System;
-
+using static DziennikWyprawy;
+using static WynikOperacji;
 class Gra{
-    public int EnergiaPoczatkowa { get; };
-    public int energia { get; private set; };
-    public bool karta { get; private set; };
-    public bool bezpiecznik { get; private set; };
-    public bool zasilanie { get; private set; };
-    public bool koniec { get; private set; };
-    public bool wygrana { get; private set; };
+    public int EnergiaPoczatkowa { get; }
+    public int energia { get; private set; }
+    public bool karta { get; private set; }
+    public bool bezpiecznik { get; private set; }
+    public bool zasilanie { get; private set; }
+    public bool koniec { get; private set; }
+    public bool wygrana { get; private set; }
     public int liczbaRuchow;
-    public int pokoj { get; private set; };
-    private DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
+    public int pokoj { get; private set; }
+    public DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
     public string[] pokoje = { "Recepcja", "Magazyn", "Serwerownia", "Wyjście" };
 
     //  ______ Konstruktory ______
 
-    Gra(){
+    public Gra(){
         EnergiaPoczatkowa = 10;
         // DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
         Start();
     }
 
 
-    Gra(int EnergiaStart){
+    public Gra(int EnergiaStart){
         if(EnergiaStart < 1){EnergiaPoczatkowa=10;}else{EnergiaPoczatkowa = EnergiaStart;}
         // DziennikWyprawy dziennikWyprawy = new DziennikWyprawy();
         Start();
@@ -117,6 +118,8 @@ class Gra{
                     nastepnyPokoj -= 1;
                     liczbaRuchow +=1;
                 }
+            }else{
+                return new WynikOperacji(false, "Nieznany kierunek.");
             }
 
             pokoj = nastepnyPokoj;
@@ -132,8 +135,8 @@ class Gra{
             }
 
         }
-        return new WynikOperacji(true, "Idało się pójść");
         Console.WriteLine("Wykonany ruch w " + kierunek);
+        return new WynikOperacji(true, "Udało się pójść");
     }
 
     // ___________ CzyMoznaIsc() ____________
@@ -141,18 +144,6 @@ class Gra{
     public bool CzyMoznaIsc(string? kierunek)
     {
         if(koniec){return false;}
-        if(kierunek == "lewo")
-        {
-            if(pokoj == 1){return false;}
-            else {return true;}
-        }
-        else if(kierunek == "prawo")
-        {
-            if(pokoj == 4){return false;}
-            else{return true;}
-        }
-
-
         if(kierunek == "lewo")
         {
             if(pokoj == 1){return false;}
@@ -326,4 +317,64 @@ class Gra{
         }
     }
 
+    public void Mapa()
+    {
+        // TODO A3: petla for, numery 1..4, jeden znacznik aktualnego pokoju.
+        Console.WriteLine("Mapa:");
+    
+        for(int numer=1; numer<=4; numer++){
+            string czyOdkryty = dziennikWyprawy.CzyOdwiedzono(numer) == true
+                ? " (odkryty) "
+                : " (nieodkryty) ";
+            if(pokoj == numer){
+                Console.WriteLine("Pokój " + numer + ": " + NazwaPokoju(numer) + czyOdkryty + " <-- jesteś tutaj");
+            }else{
+                Console.WriteLine("Pokój " + numer + ": " + NazwaPokoju(numer) + czyOdkryty);
+            }
+        }
+    }
+    
+    public void PokazDziennik()
+    {
+        if (dziennikWyprawy.LiczbaWpisow == 0)
+        {
+            Console.WriteLine("Dziennik jest pusty.");
+            return;
+        }
+
+        Console.WriteLine("----- DZIENNIK -----");
+
+        for (int i = 0; i < dziennikWyprawy.LiczbaWpisow; i++)
+        {
+            Console.WriteLine(
+                (i + 1) + ". " + dziennikWyprawy.PobierzWpis(i)
+            );
+        }
+    }
+
+    public void PokazOdkrycia()
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            if (dziennikWyprawy.CzyOdwiedzono(i) == true)
+            {
+                Console.WriteLine("Odkryty pokój: " + pokoje[i - 1]);
+            }
+        }
+
+        Console.WriteLine("Odkryto: " +
+            dziennikWyprawy.LiczbaOdwiedzonych + "/4 Pokoi");
+    }
+    public void mozliwe(){
+        if(energia<=0 || koniec){Console.WriteLine("Brak dostępnych czynności.");}
+        else{
+            if(CzyMoznaIsc("prawo")){Console.WriteLine("Można iść w prawo");}
+            else if(CzyMoznaIsc("lewo")){Console.WriteLine("Można iść w lewo");}
+            
+            if(czyMoznaWykonac("karta")){Console.WriteLine("Możesz wziac karte");}
+            if(czyMoznaWykonac("bezpiecznik")){Console.WriteLine("Możesz wziac bezpiecznik");}
+            if(czyMoznaWykonac("napraw")){Console.WriteLine("Możesz naprawic");}
+            if(czyMoznaWykonac("wyjdz")){Console.WriteLine("Możesz wyjsc");}
+        }
+    }
 }
